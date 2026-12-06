@@ -3,7 +3,6 @@
 #include "include/generatePersonality.h"
 #include "include/character.h"
 #include "include/generateCharacter.h"
-#include "../world/include/locations.h"
 
 std::random_device rd;
 std::mt19937 gen{rd()};
