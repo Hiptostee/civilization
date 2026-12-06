@@ -3,6 +3,7 @@
 #include "include/generatePersonality.h"
 #include "include/character.h"
 #include "include/generateCharacter.h"
+#include "../world/include/locations.h"
 
 std::random_device rd;
 std::mt19937 gen{rd()};
@@ -56,7 +57,7 @@ double calculateEndurance(int gender) {
   }
 }
 
-struct Character generateCharacter() {
+struct Character generateCharacter(size_t x, size_t y) {
   int age = 18;
   int gender = gend(gen); 
   double height = calculateHeight(gender);
@@ -77,24 +78,26 @@ struct Character generateCharacter() {
     .iq = iq,
   };
 
-  std::uniform_int_distribution<> loc(0, static_cast<int>(Locations::COUNT - 1));
-  int location = loc(gen);
+  std::uniform_int_distribution<> locx(0, x);
+  std::uniform_int_distribution<> locy(0, y);
+  int x_location = locx(gen);
+  int y_location = locy(gen);
   int action = Actions::IDLE;
   bool has_shelter = false;
 
   struct ExternalState external_state = {
-    .location = location,
+    .location = static_cast<int>(x_location * x + y_location),
     .current_action = action,
     .has_shelter = has_shelter,
   };
 
-  int health = 100;
-  int hunger = 0;
-  int thirst = 0;
+  double health = 100;
+  double hunger = 0;
+  double thirst = 0;
   bool alive = true;
-  int energy = 100;
-  int reproductive_drive = 50;
-  int stress = 0;
+  double energy = 100;
+  double reproductive_drive = 50;
+  double stress = 0;
 
   struct BiologicalState biological_state = {
     .health = health,

@@ -4,7 +4,6 @@
 #include <array>
 #include "item.h"
 #include "actions.h"
-#include "locations.h"
 
 struct Personality {
   double openness = 0.0;
@@ -26,12 +25,12 @@ struct IntrinsicAttributes {
 };
 
 struct BiologicalState {
-  int health;
-  int hunger;
-  int thirst;
-  int energy;
-  int stress;
-  int reproductive_drive;
+  double health;
+  double hunger;
+  double thirst;
+  double energy;
+  double stress;
+  double reproductive_drive;
   bool alive;
 };
 
