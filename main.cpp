@@ -25,14 +25,13 @@ void init() {
   } 
 }
 
-void validateBiologicalState(Character& character, int hour = 0) {
+void validateBiologicalState(Character& character) {
   
     character.biological_state.hunger = std::clamp(character.biological_state.hunger, 0.0, 100.0);
     character.biological_state.health = std::clamp(character.biological_state.health, 0.0, 100.0);
     character.biological_state.thirst = std::clamp(character.biological_state.thirst, 0.0, 100.0);
     character.biological_state.energy = std::clamp(character.biological_state.energy, 0.0, 100.0);
     character.biological_state.stress = std::clamp(character.biological_state.stress, 0.0, 100.0);
-    if ((hour + 1) % 8760 == 0) character.intrinsic_attributes.age++;
 
     if (character.biological_state.health <= 0.0) {
       character.biological_state.alive = false;
@@ -66,7 +65,10 @@ void updateBiologicalState(Character& character, int hour) {
         character.biological_state.health -= 1.0;
       }
     }
-    validateBiologicalState(character, hour);
+
+    if ((hour + 1) % 8760 == 0) character.intrinsic_attributes.age++;
+    
+    validateBiologicalState(character);
 }
 
 Actions randomAction() {
