@@ -8,6 +8,7 @@ enum Actions {
   EAT,
   DRINK,
   SLEEP,
+  TRAVEL,
   IDLE,
   ACTIONS_COUNT,
 };
