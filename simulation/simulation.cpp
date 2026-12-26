@@ -70,6 +70,47 @@ Actions randomAction() {
   return (Actions)action(gen);
 }
 
+Actions instinctualActions(Character& character) {
+    Biome biome = static_cast<Biome>(
+        character.external_state.location
+    );
+
+    const auto& properties = biome_properties[biome];
+    auto& state = character.biological_state;
+    auto& inventory = character.external_state.inventory;
+
+    double openness =
+        character.intrinsic_attributes.personality.openness;
+
+    if (state.hunger > 50) {
+        if (inventory[Item::FOOD] > 0)
+            return Actions::EAT;
+
+        double p = (openness + 1.0 - properties.food_abundance) / 2.0;
+
+        return std::bernoulli_distribution(p)(gen)
+            ? Actions::TRAVEL
+            : Actions::FORAGE;
+    }
+
+    if (state.thirst > 50) {
+        if (inventory[Item::WATER] > 0)
+            return Actions::DRINK;
+
+        double p = (openness + 1.0 - properties.water_abundance) / 2.0;
+
+        return std::bernoulli_distribution(p)(gen)
+            ? Actions::TRAVEL
+            : Actions::COLLECT_WATER;
+    }
+
+    if (state.energy < 50 || state.stress > 50)
+        return Actions::SLEEP;
+
+    return Actions::IDLE;
+}
+
+
 Actions selectAction(Character& character) {
   return randomAction(); 
 }
@@ -149,7 +190,7 @@ void tick(int hour) {
   for (Character &character : characters) {
     if (!character.biological_state.alive) continue;
     updateBiologicalState(character, hour);
-    Actions action = selectAction(character);
+    Actions action = instinctualActions(character);
     performAction(character, action);
   }
 }

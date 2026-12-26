@@ -33,9 +33,9 @@ struct ActionProperties {
 const std::array<ActionProperties, Actions::ACTIONS_COUNT> action_properties = {{
     // FORAGE
     {{
-        {.probability = 0.60, .energy_delta = -5, .food_delta = 1},
+        {.probability = 0.64, .energy_delta = -5, .food_delta = 1},
         {.probability = 0.35, .energy_delta = -5},
-        {.probability = 0.05, .energy_delta = -5, .health_delta = -10}
+        {.probability = 0.01, .energy_delta = -5, .health_delta = -10}
     }},
 
     // COLLECT_WATER
